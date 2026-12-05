@@ -109,6 +109,88 @@ body {
     visibility: visible;
 }
 
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0.25rem;
+    transition: background-color ease 0.125s;
+}
+
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p:hover,
+:root:has(#side-bar .close-menu:hover) :is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p {
+    background-color: rgb(var(--basalt-secondary-color));
+}
+
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p a {
+    background-color: transparent;
+}
+
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p::before,
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p a::before,
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p a::after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 50%;
+    top: 50%;
+    height: 7.5%;
+    left: 50%;
+    background-color: rgb(var(--top-bar-link-color));
+    mask-image: none;
+    transform: translate(-50%, -50%) rotate(0deg) scaleX(1);
+    transition: transform ease 0.125s;
+}
+
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p a::before {
+    transform: translate(-50%, -255%) rotate(0deg) scaleX(1);
+}
+
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p a::after {
+    transform: translate(-50%, -50%) rotate(0deg) scaleX(1);
+}
+
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p::before {
+    transform: translate(-50%, 155%) rotate(0deg) scaleX(1);
+}
+
+:is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p:hover::before {
+    transform: translate(-75%, 155%) rotate(0deg) scaleX(0.5);
+}
+
+:root:has(#side-bar:target) :is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p::before {
+    transform: translate(-100%, 155%) rotate(0deg) scaleX(0);
+}
+
+:root:has(#side-bar:target) :is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p a::before {
+    transform: translate(-50%, -50%) rotate(45deg) scaleX(1.2);
+}
+
+:root:has(#side-bar:target) :is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p a::after {
+    transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.2);
+}
+
+@media not all and (max-width: 1024px) {
+    :is(#side-bar, #u-side-bar):is(:hover, :focus-within):not(:target) {
+        left: calc(var(--side-bar-width) * -1);
+    }
+
+    :is(#side-bar, #u-side-bar):target:not(:hover, :focus-within) {
+        left: 0;
+    }
+
+    :is(#side-bar, #u-side-bar):target a.close-menu {
+        display: block;
+        position: fixed;
+        top: 0.5rem;
+        left: calc(var(--header-button-width) * 2 + 1rem);
+        width: var(--header-button-width);
+        height: var(--header-button-width);
+    }
+}
+
 /* 侧边导航栏 */
 
 #side-bar::before,
