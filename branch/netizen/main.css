@@ -26,7 +26,9 @@
     --basalt-negative-color: 255, 48, 48;
     --basalt-sub-text-color: 155, 154, 162;
 
+    --base-header-height: 0rem;
     --header-final-height: 3.5rem;
+    --header-padding-block: 0.5rem;
     --header-gradient: none;
     --header-stripes: none;
     --header-border-width: var(--thin-border-width);
@@ -43,7 +45,7 @@
     --side-bar-button-width: var(--header-button-width);
     --search-button-width: var(--header-button-width);
     --user-button-width: var(--header-button-width);
-    --header-button-width: 2.5rem;
+    --header-button-width: calc(var(--header-final-height) - 2 * var(--header-padding-block));
 
     --side-bar-button-color-hover: var(--basalt-light-text-color);
     --search-icon-color-hover: var(--basalt-light-text-color);
@@ -52,6 +54,8 @@
     --main-content-width: 67.5rem;
     --main-content-top-margin: 1.5rem;
     --base-font-size: 1.1rem;
+
+    --side-bar-width: unset;
 
     --set-safari-mode-disabled: set;
 
@@ -70,6 +74,15 @@
     overscroll-behavior: none;
 }
 
+@media (max-width: 1024px) {
+    :root,
+    :where(#main-content) [id] {
+        --header-final-height: 4.25rem;
+        --header-padding-block: 0.5rem;
+        --header-button-width: 1.5rem;
+    }
+}
+
 body {
     line-height: 1.75;
 }
@@ -77,11 +90,22 @@ body {
 /* 顶部导航栏 */
 
 #header {
-    height: 3.5rem;
-    padding: 0.5rem;
+    height: var(--header-final-height);
+    padding: var(--header-padding-block);
     gap: 0.25rem;
     grid-template-areas: 'h-link search open-menu top-bar user user';
     grid-template-columns: var(--header-button-width) var(--header-button-width) var(--header-button-width) 1fr var(--header-button-width) var(--header-button-width);
+    grid-template-rows: var(--header-button-width);
+}
+
+@media (max-width: 1024px) {
+    #header {
+        height: var(--header-final-height);
+        grid-template-areas: 'h-link search . user user'
+                             'open-menu top-bar top-bar top-bar top-bar';
+            grid-template-columns: var(--header-button-width) var(--header-button-width) 1fr var(--header-button-width) var(--header-button-width);
+        grid-template-rows: var(--header-button-width) var(--header-button-width);
+    }
 }
 
 #header h1 {
@@ -172,30 +196,60 @@ body {
     transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.2);
 }
 
-@media not all and (max-width: 1024px) {
-    :is(#side-bar, #u-side-bar):is(:hover, :focus-within):not(:target) {
-        left: calc(var(--side-bar-width) * -1);
-    }
+:is(#side-bar, #u-side-bar):target a.close-menu {
+    display: block;
+    position: fixed;
+    top: 0.5rem;
+    left: calc(var(--header-button-width) * 2 + 1rem);
+    width: var(--header-button-width);
+    height: var(--header-button-width);
+}
 
-    :is(#side-bar, #u-side-bar):target:not(:hover, :focus-within) {
-        left: 0;
-    }
-
+@media (max-width: 1024px) {
     :is(#side-bar, #u-side-bar):target a.close-menu {
-        display: block;
-        position: fixed;
-        top: 0.5rem;
-        left: calc(var(--header-button-width) * 2 + 1rem);
-        width: var(--header-button-width);
-        height: var(--header-button-width);
+        transition: none;
+        min-width: unset;
+        left: 0.5rem;
+        top: calc(0.75rem + var(--header-button-width));
+        opacity: 0;
     }
 }
 
 /* 侧边导航栏 */
 
-#side-bar::before,
-#side-bar::after {
+:is(#side-bar, #u-side-bar)::before,
+:is(#side-bar, #u-side-bar)::after {
     display: none;
+}
+
+:is(#side-bar, #u-side-bar) {
+    left: 0.5rem;
+    top: 0.5rem;
+    width: unset;
+    max-height: calc(100% - var(--header-final-height) - 1rem);
+    clip-path: inset(-1000% -1000% 100% -1000%);
+    transition: clip-path ease 0.25s;
+}
+
+:is(#side-bar, #u-side-bar):is(:hover, :focus-within) {
+    left: 0.5rem;
+}
+
+:is(#side-bar, #u-side-bar):target {
+    left: 0.5rem;
+    width: auto;
+    clip-path: inset(-1000% -1000% 0% -1000%);
+}
+
+@media only screen and (max-width: 1024px) {
+    :is(#side-bar, #u-side-bar),
+    :is(#side-bar, #u-side-bar):target {
+        margin-top: var(--header-final-height);
+    }
+
+    :is(#side-bar, #u-side-bar):is(:hover, :focus-within):not(:target) {
+        left: 0.5rem;
+    }
 }
 
 /* 页面主体 */
@@ -279,14 +333,15 @@ em {
 .title-content.second {
     position: fixed;
     left: 0;
-    top: 0;
+    top: var(--header-final-height);
     width: 100%;
     padding-block: 0.5rem;
     padding-inline: max(calc(50% - var(--main-content-width) / 2), var(--main-content-side-margin));
     background-color: rgb(var(--basalt-background-color));
     border-block-end: solid var(--header-border-width) rgb(var(--header-border-color));
     box-sizing: border-box;
-    transition: top ease 0.25s;
+    transition: transform ease 0.25s;
+    transform: translateY(-100%);
     z-index: 9;
 
     .meta-title {
@@ -329,7 +384,7 @@ em {
 
 @container title-sentinel style(--title-mode: fixed) {
     .title-content.second {
-        top: var(--header-final-height);
+        transform: translateY(0%);
     }
 }
 
