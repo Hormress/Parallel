@@ -1,0 +1,75 @@
+/* 无衬线字体 */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* 衬线字体 */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+
+/* 排版元素 */
+@import url("https://hormress.github.io/Parallel/branch/normal_projection/elements.css");
+
+:root {
+
+    --logo: url("https://hormress.github.io/SCP/image/logo/main/black.svg");
+
+    --basalt-primary-color: 254, 254, 254;
+    --basalt-secondary-color: 241, 242, 244;
+    --basalt-tertiary-color: 218, 219, 222;
+    --basalt-main-text-color: 20, 20, 20;
+    --basalt-overtone: 50, 50, 50;
+    --basalt-undertone: 61, 71, 202;
+ 
+    --basalt-bright-element-color: 16, 76, 184;
+    --basalt-dark-element-color: 18, 20, 150;
+    --basalt-darker-element-color: 8, 10, 60;
+    --basalt-alternate-color: 255, 132, 0;
+    --basalt-positive-color: 24, 163, 20;
+    --basalt-negative-color: 255, 48, 48;
+    --basalt-sub-text-color: 155, 154, 162;
+
+    --header-final-height: 3.5rem;
+    --header-gradient: none;
+    --header-stripes: none;
+    --header-border-width: var(--thin-border-width);
+    --header-border-color: var(--general-border-color);
+    --header-drop-shadow-opacity: 0;
+    --header-title-color: var(--basalt-main-text-color);
+    --header-subtitle-color: var(--basalt-main-text-color);
+    --header-color-one: var(--basalt-secondary-color);
+    --header-color-two: var(--basalt-primary-color);
+    --header-background-color: var(--basalt-primary-color);
+    --top-bar-link-color: var(--basalt-main-text-color);
+    --UI-title-color: var(--basalt-main-text-color);
+
+    --side-bar-button-width: var(--header-button-width);
+    --search-button-width: var(--header-button-width);
+    --user-button-width: var(--header-button-width);
+    --header-button-width: 2.5rem;
+
+    --side-bar-button-color-hover: var(--basalt-light-text-color);
+    --search-icon-color-hover: var(--basalt-light-text-color);
+    --user-icon-button-color-hover: var(--basalt-light-text-color);
+
+    --main-content-width: 67.5rem;
+    --main-content-top-margin: 1.5rem;
+    --base-font-size: 1.1rem;
+
+    --set-safari-mode-disabled: set;
+
+    /* 字体 */
+    --font-family-sans: "Roboto", "Noto Sans SC", sans-serif;
+    --font-family-serif: "Source Serif 4", "Noto Serif SC", serif;
+
+    --body-font: var(--font-family-sans);
+    --header-font: var(--font-family-sans);
+    --title-font: var(--font-family-sans);
+
+    /* 根样式 */
+    text-autospace: normal;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7.5rem;
+    overscroll-behavior: none;
+}
+
+body {
+    line-height: 1.75;
+}
