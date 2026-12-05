@@ -115,3 +115,142 @@ body {
 #side-bar::after {
     display: none;
 }
+
+/* 页面主体 */
+
+p {
+    margin-block: 1em;
+}
+
+em {
+    font-style: oblique 10deg;
+}
+
+#page-options-container {
+    position: relative;
+    z-index: 2;
+}
+
+#page-options-container ~ #action-area {
+    margin-top: -6rem;
+    padding-top: 7.5rem;
+}
+
+/* 元素 */
+
+#page-title,
+.meta-title {
+    font-size: 1.75em;
+    padding-block: 1rem;
+    border: none;
+}
+
+#page-title:has(~ #page-content .title-sentinel) {
+    display: none;
+}
+
+.title-sentinel {
+    container-name: title-sentinel;
+
+    view-timeline-name: --title-view;
+    view-timeline-axis: block;
+
+    animation: title-toggle linear both;
+    animation-timeline: --title-view;
+    animation-range: exit 100% exit 100%;
+}
+
+.title-content {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+
+    .meta-title {
+        flex-grow: 1;
+    }
+
+    .button-bar {
+        display: flex;
+        gap: 0.25em;
+
+        br {
+            display: none;
+        }
+
+        a {
+            color: inherit;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            transition: background-color ease 0.125s;
+        }
+
+        a:hover {
+            text-decoration: none;
+            background-color: rgb(var(--basalt-secondary-color));
+        }
+    }
+}
+
+.title-content.second {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding-block: 0.5rem;
+    padding-inline: max(calc(50% - var(--main-content-width) / 2), var(--main-content-side-margin));
+    background-color: rgb(var(--basalt-background-color));
+    border-block-end: solid var(--header-border-width) rgb(var(--header-border-color));
+    box-sizing: border-box;
+    transition: top ease 0.25s;
+    z-index: 9;
+
+    .meta-title {
+        font-size: 1.2em;
+        padding: 0;
+
+        a {
+            display: block;
+            color: inherit;
+            padding: 0.25rem;
+            padding-inline-start: 0.5rem;
+            margin-inline-start: -0.5rem;
+            border-radius: 0.25rem;
+            transition: background-color ease 0.125s;
+        }
+
+        a:hover {
+            text-decoration: none;
+            background-color: rgb(var(--basalt-secondary-color));
+        }
+
+        a::before {
+            content: "↑";
+            display: inline-block;
+            opacity: 0;
+            width: 0;
+            text-align: center;
+            transition: ease 0.125s;
+        }
+
+        a:hover::before {
+            opacity: 1;
+            width: 1em;
+        }
+    }
+}
+
+@container title-sentinel style(--title-mode: fixed) {
+    .title-content.second {
+        top: var(--header-final-height);
+    }
+}
+
+@keyframes title-toggle {
+    from {
+        --title-mode: normal;
+    }
+
+    to {
+        --title-mode: fixed;
+    }
+}
