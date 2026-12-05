@@ -182,11 +182,14 @@ em {
             padding: 0.25rem 0.5rem;
             border-radius: 0.25rem;
             transition: background-color ease 0.125s;
-        }
 
-        a:hover {
-            text-decoration: none;
-            background-color: rgb(var(--basalt-secondary-color));
+            &:any-link {
+                text-decoration: none;
+            }
+
+            &:hover {
+                background-color: rgb(var(--basalt-secondary-color));
+            }
         }
     }
 }
@@ -216,25 +219,28 @@ em {
             margin-inline-start: -0.5rem;
             border-radius: 0.25rem;
             transition: background-color ease 0.125s;
-        }
 
-        a:hover {
-            text-decoration: none;
-            background-color: rgb(var(--basalt-secondary-color));
-        }
+            &::before {
+                content: "↑";
+                display: inline-block;
+                opacity: 0;
+                width: 0;
+                text-align: center;
+                transition: ease 0.125s;
+            }
 
-        a::before {
-            content: "↑";
-            display: inline-block;
-            opacity: 0;
-            width: 0;
-            text-align: center;
-            transition: ease 0.125s;
-        }
+            &:any-link {
+                text-decoration: none;
+            }
 
-        a:hover::before {
-            opacity: 1;
-            width: 1em;
+            &:hover {
+                background-color: rgb(var(--basalt-secondary-color));
+
+                &::before {
+                    opacity: 1;
+                    width: 1em;
+                }
+            }
         }
     }
 }
