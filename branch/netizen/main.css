@@ -587,16 +587,18 @@ p {
 
     animation: title-toggle linear both;
     animation-timeline: --title-view;
-    animation-range: exit 100% exit 100%;
+    animation-range: exit 200% exit 200%;
 }
 
 .title-content {
     display: flex;
     align-items: center;
+    padding-block: 1rem;
     gap: 1.5em;
 
     .meta-title {
         flex-grow: 1;
+        padding-block: 0;
     }
 
     .button-bar {
