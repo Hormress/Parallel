@@ -138,6 +138,19 @@ body {
     display: none;
 }
 
+#search-top-box {
+    border-radius: 0.25rem;
+    transition: ease background-color 0.125s;
+}
+
+#search-top-box:hover {
+    background-color: rgb(var(--basalt-secondary-color));
+}
+
+#search-top-box::before {
+    display: none;
+}
+
 :is(#top-bar, #u-top-bar) div[class*="top-bar"] > ul {
     justify-content: end;
 }
@@ -458,6 +471,7 @@ em {
             padding: 0.25rem 0.5rem;
             border-radius: 0.25rem;
             transition: background-color ease 0.125s;
+            white-space: nowrap;
 
             &:any-link {
                 text-decoration: none;
@@ -522,7 +536,8 @@ em {
     }
 }
 
-@media (max-width: 512px) {
+@media (max-width: 768px) {
+    .title-content .button-bar,
     .title-content.second {
         display: none;
     }
