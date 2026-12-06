@@ -59,6 +59,10 @@
     --side-bar-button-color-hover: var(--top-bar-link-color);
     --search-icon-color-hover: var(--top-bar-link-color);
     --user-icon-button-color-hover: var(--top-bar-link-color);
+    --top-bar-dropdown-link-color-hover: var(--basalt-light-text-color);
+
+    --top-bar-dropdown-width: 15rem;
+    --top-bar-dropdown-border-width: 0rem;
 
     --login-status-background-color: var(--basalt-background-color);
     --login-status-text-color: var(--basalt-main-text-color);
@@ -385,6 +389,25 @@ div#account-options > ul > li > a {
         top: calc(var(--header-padding) + var(--header-gap) + var(--header-button-width));
         opacity: 0;
     }
+}
+
+/* 下拉菜单 */
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] ul li ul {
+    border-end-start-radius: 0.25rem;
+    border-end-end-radius: 0.25rem;
+    border: solid var(--thin-border-width) rgb(var(--general-border-color));
+}
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] ul li ul {
+    left: unset;
+    right: 0;
+}
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] ul li ul li a {
+    box-shadow: none;
+    padding: 0.5rem 1rem;
+    line-height: 1;
 }
 
 /* 侧边导航栏 */
