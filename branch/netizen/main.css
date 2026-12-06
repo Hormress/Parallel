@@ -79,8 +79,8 @@
     --font-family-serif: "Libertinus Serif", "Noto Serif SC", "宋体", serif;
 
     --body-font: var(--font-family-sans);
-    --header-font: var(--font-family-sans);
-    --title-font: var(--font-family-sans);
+    --header-font: var(--font-family-serif);
+    --title-font: var(--font-family-serif);
     --UI-font: var(--font-family-sans);
 
     /* 图标 */
