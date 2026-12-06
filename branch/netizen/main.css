@@ -81,6 +81,7 @@
     --body-font: var(--font-family-sans);
     --header-font: var(--font-family-sans);
     --title-font: var(--font-family-sans);
+    --UI-font: var(--font-family-sans);
 
     /* 图标 */
     --user-icon-mask: url("https://hormress.github.io/Parallel/branch/netizen/images/user-icon-mask.svg");
@@ -532,10 +533,6 @@ p {
     margin-block: 1em;
 }
 
-em {
-    /* font-style: oblique 10deg; */
-}
-
 #page-options-container {
     position: relative;
     z-index: 2;
@@ -581,7 +578,7 @@ em {
 
     .button-bar {
         display: flex;
-        gap: 0.25em;
+        gap: 0.25rem;
 
         br {
             display: none;
