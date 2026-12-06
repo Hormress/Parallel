@@ -10,10 +10,15 @@
 :root {
 
     --logo: url("https://hormress.github.io/SCP/image/logo/main/black.svg");
+    --logo-size: 3rem;
+    --title: "SCP基金会";
+    --title-size: calc(var(--true-font-size) * 1.5);
+    --subtitle: "中文维基";
+    --subtitle-size: var(--true-font-size);
 
     --basalt-primary-color: 254, 254, 254;
     --basalt-secondary-color: 241, 242, 244;
-    --basalt-tertiary-color: 218, 219, 222;
+    --basalt-tertiary-color: 228, 229, 232;
     --basalt-main-text-color: 20, 20, 20;
     --basalt-overtone: 50, 50, 50;
     --basalt-undertone: 61, 71, 202;
@@ -25,6 +30,8 @@
     --basalt-positive-color: 24, 163, 20;
     --basalt-negative-color: 255, 48, 48;
     --basalt-sub-text-color: 155, 154, 162;
+
+    --general-border-color: var(--basalt-tertiary-color);
 
     --base-header-height: 0rem;
     --header-final-height: 3.5rem;
@@ -47,15 +54,17 @@
     --user-button-width: var(--header-button-width);
     --header-button-width: calc(var(--header-final-height) - 2 * var(--header-padding-block));
 
-    --side-bar-button-color-hover: var(--basalt-light-text-color);
-    --search-icon-color-hover: var(--basalt-light-text-color);
-    --user-icon-button-color-hover: var(--basalt-light-text-color);
+    --top-bar-link-color-hover: var(--top-bar-link-color);
+    --side-bar-button-color-hover: var(--top-bar-link-color);
+    --search-icon-color-hover: var(--top-bar-link-color);
+    --user-icon-button-color-hover: var(--top-bar-link-color);
 
     --main-content-width: 67.5rem;
     --main-content-top-margin: 1.5rem;
     --base-font-size: 1.1rem;
 
     --side-bar-width: unset;
+    --side-bar-link-font-size: var(--true-font-size);
 
     --set-safari-mode-disabled: set;
 
@@ -77,9 +86,9 @@
 @media (max-width: 1024px) {
     :root,
     :where(#main-content) [id] {
-        --header-final-height: 4.25rem;
+        --header-final-height: 4.75rem;
         --header-padding-block: 0.5rem;
-        --header-button-width: 1.5rem;
+        --header-button-width: 1.75rem;
     }
 }
 
@@ -127,6 +136,26 @@ body {
 
 #header h1 a span {
     display: none;
+}
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] > ul {
+    justify-content: end;
+}
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] > ul > li > a {
+    transition: background-color ease 0.125s;
+}
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] > ul > li > a::before,
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] > ul > li > a::after {
+    display: none;
+}
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] > ul > li.sfhover > a,
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] > ul > li:focus-within > a,
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] > ul > li > a:focus,
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] > ul > li > a:hover {
+    background-color: rgb(var(--basalt-secondary-color));
 }
 
 :is(#top-bar, #u-top-bar) div.mobile-top-bar > .open-menu {
@@ -196,6 +225,7 @@ body {
     transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.2);
 }
 
+:is(#side-bar, #u-side-bar) a.close-menu,
 :is(#side-bar, #u-side-bar):target a.close-menu {
     display: block;
     position: fixed;
@@ -205,11 +235,20 @@ body {
     height: var(--header-button-width);
 }
 
+:is(#side-bar, #u-side-bar):not(:target) a.close-menu {
+    display: none;
+}
+
+:is(#side-bar, #u-side-bar):target a.close-menu {
+    display: block;
+}
+
 @media (max-width: 1024px) {
-    :is(#side-bar, #u-side-bar):target a.close-menu {
+    :is(#side-bar, #u-side-bar) a.close-menu, :is(#side-bar, #u-side-bar):target a.close-menu {
         transition: none;
         min-width: unset;
         left: 0.5rem;
+        right: unset;
         top: calc(0.75rem + var(--header-button-width));
         opacity: 0;
     }
@@ -223,10 +262,15 @@ body {
 }
 
 :is(#side-bar, #u-side-bar) {
+    display: flex;
+    flex-direction: column;
     left: 0.5rem;
     top: 0.5rem;
     width: unset;
     max-height: calc(100% - var(--header-final-height) - 1rem);
+    border-radius: 0.5rem;
+    border: solid var(--thin-border-width) rgb(var(--general-border-color));
+    direction: inherit;
     clip-path: inset(-1000% -1000% 100% -1000%);
     transition: clip-path ease 0.25s;
 }
@@ -236,8 +280,10 @@ body {
 }
 
 :is(#side-bar, #u-side-bar):target {
+    display: flex;
     left: 0.5rem;
     width: auto;
+    border: solid var(--thin-border-width) rgb(var(--general-border-color));
     clip-path: inset(-1000% -1000% 0% -1000%);
 }
 
@@ -252,6 +298,100 @@ body {
     }
 }
 
+:is(#side-bar, #u-side-bar, #interwiki) .side-block {
+    display: contents;
+}
+
+:is(#side-bar, #u-side-bar, #interwiki) .menu-item:has(a[href="/"]) {
+    order: -1;
+    display: grid;
+    grid-template-areas:
+        "logo title   " 
+        "logo subtitle";
+    grid-template-columns: auto 1fr;
+    column-gap: 0.5rem;
+    position: relative;
+    padding: 0.75rem 1rem;
+}
+
+:is(#side-bar, #u-side-bar, #interwiki) .menu-item:has(a[href="/"])::before {
+    content: var(--title);
+    display: block;
+    font-size: var(--title-size);
+    font-family: var(--header-font);
+    font-weight: 700;
+    line-height: 1.2;
+    grid-area: title;
+}
+
+:is(#side-bar, #u-side-bar, #interwiki) .menu-item:has(a[href="/"])::after {
+    content: var(--subtitle);
+    display: block;
+    font-size: var(--subtitle-size);
+    font-family: var(--header-font);
+    font-weight: 500;
+    line-height: 1.2;
+    grid-area: subtitle;
+}
+
+:is(#side-bar, #u-side-bar, #interwiki) .menu-item:has(a[href="/"]) a {
+    display: block;
+    position: absolute;
+    left: 0%;
+    top: 0%;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    opacity: 0;
+}
+
+:is(#side-bar, #u-side-bar, #interwiki) div.menu-item:has(a[href="/"]) img {
+    display: block;
+    width: 0rem;
+    height: var(--logo-size);
+    margin: 0;
+    padding-left: var(--logo-size);
+    grid-area: logo;
+    align-self: center;
+    background-image: var(--logo);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+:is(#side-bar, #u-side-bar, #interwiki) .heading,
+:is(#side-bar, #u-side-bar) .collapsible-block a.collapsible-block-link {
+    padding-inline: 1rem;
+    text-align: left;
+    background-color: transparent;
+    border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
+}
+
+:is(#side-bar, #u-side-bar) .side-block.media > div.heading {
+    display: block;
+}
+
+:is(#side-bar, #u-side-bar) .collapsible-block-content::after {
+    display: none;
+}
+
+:is(#side-bar, #u-side-bar, #interwiki) div.menu-item a {
+    padding: 0.5rem 1rem;
+    line-height: 1;
+    font-weight: 400;
+}
+
+:is(#side-bar, #u-side-bar) .menu-item a[href*="scp-series"] {
+    flex-basis: 1em;
+}
+
+:is(#side-bar, #u-side-bar, #interwiki) .menu-item,
+:is(#side-bar, #u-side-bar, #interwiki) .side-block,
+div.scpnet-interwiki-wrapper {
+    width: 16rem;
+    box-sizing: border-box;
+}
+
 /* 页面主体 */
 
 p {
@@ -259,7 +399,7 @@ p {
 }
 
 em {
-    font-style: oblique 10deg;
+    /* font-style: oblique 10deg; */
 }
 
 #page-options-container {
@@ -379,6 +519,12 @@ em {
                 }
             }
         }
+    }
+}
+
+@media (max-width: 512px) {
+    .title-content.second {
+        display: none;
     }
 }
 
