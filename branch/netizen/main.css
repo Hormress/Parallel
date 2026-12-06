@@ -82,6 +82,10 @@
     --header-font: var(--font-family-sans);
     --title-font: var(--font-family-sans);
 
+    /* 图标 */
+    --user-icon-mask: url("https://hormress.github.io/Parallel/branch/netizen/images/user-icon-mask.svg");
+    --note-icon-mask: url("https://hormress.github.io/Parallel/branch/netizen/images/note-icon-mask.svg");
+
     /* 根样式 */
     text-autospace: normal;
     scroll-behavior: smooth;
@@ -193,21 +197,6 @@ body {
     background-color: rgb(var(--basalt-secondary-color));
 }
 
-#login-status span.printuser > a::before {
-    content: "";
-    display: block;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgb(var(--top-bar-link-color));
-    mask-image: var(--user-icon-mask);
-    mask-size: 52.5%;
-    mask-position: center;
-    mask-repeat: no-repeat;
-}
-
 #login-status span.printuser > a > img {
     display: none;
 }
@@ -228,6 +217,26 @@ a#account-topbutton {
 
 a#account-topbutton:hover {
     background-color: rgb(var(--basalt-secondary-color));
+}
+
+#login-status span.printuser > a::before,
+a#account-topbutton::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(var(--top-bar-link-color));
+    mask-image: var(--user-icon-mask);
+    mask-size: 65%;
+    mask-position: center;
+    mask-repeat: no-repeat;
+}
+
+a#account-topbutton::before {
+    mask-image: var(--note-icon-mask);
 }
 
 div#account-options {
