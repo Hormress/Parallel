@@ -556,6 +556,27 @@ p {
     margin-block: 1em;
 }
 
+h1 {
+    font-size: 1.5em;
+    border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
+}
+
+h2 {
+    font-size: 1.25em;
+}
+
+h3 {
+    font-size: 1.125em;
+}
+
+h4, h5, h6 {
+    font-size: 1em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-block: 1.5em 0.5rem;
+}
+
 #page-options-container {
     position: relative;
     z-index: 2;
