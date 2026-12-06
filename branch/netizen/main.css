@@ -598,6 +598,35 @@ p {
             &:hover {
                 background-color: rgb(var(--basalt-secondary-color));
             }
+
+            &::before {
+                content: "";
+                display: inline-block;
+                width: var(--true-font-size);
+                height: var(--true-font-size);
+                margin-right: 0.25em;
+                background-color: currentColor;
+                vertical-align: center;
+                mask-size: contain;
+                mask-position: center;
+                mask-repeat: no-repeat;
+            }
+
+            &.history::before {
+                mask-image: url("https://hormress.github.io/Parallel/branch/netizen/images/history-icon.svg");
+            }
+
+            &.edit::before {
+                mask-image: url("https://hormress.github.io/Parallel/branch/netizen/images/edit-icon.svg");
+            }
+
+            &.source::before {
+                mask-image: url("https://hormress.github.io/Parallel/branch/netizen/images/source-icon.svg");
+            }
+
+            &.discuss::before {
+                mask-image: url("https://hormress.github.io/Parallel/branch/netizen/images/discuss-icon-dark.svg");
+            }
         }
     }
 }
@@ -650,6 +679,14 @@ p {
                     width: 1em;
                 }
             }
+        }
+    }
+
+    .button-bar {
+        font-size: 0;
+
+        a {
+            padding: 0.5rem;
         }
     }
 }
