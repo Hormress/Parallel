@@ -59,6 +59,10 @@
     --side-bar-button-color-hover: var(--top-bar-link-color);
     --search-icon-color-hover: var(--top-bar-link-color);
     --user-icon-button-color-hover: var(--top-bar-link-color);
+    --top-bar-dropdown-link-color-hover: var(--basalt-light-text-color);
+
+    --top-bar-dropdown-width: 15rem;
+    --top-bar-dropdown-border-width: 0rem;
 
     --login-status-background-color: var(--basalt-background-color);
     --login-status-text-color: var(--basalt-main-text-color);
@@ -72,6 +76,8 @@
     --side-bar-width: unset;
     --side-bar-link-font-size: var(--true-font-size);
 
+    --rate-module-background-color: 0, 0, 0, 0;
+
     --set-safari-mode-disabled: set;
 
     /* 字体 */
@@ -82,6 +88,9 @@
     --header-font: var(--font-family-serif);
     --title-font: var(--font-family-serif);
     --UI-font: var(--font-family-sans);
+
+    /* 本地化 */
+    --rate-for-entry-text: "为条目评分";
 
     /* 图标 */
     --user-icon-mask: url("https://hormress.github.io/Parallel/branch/netizen/images/user-icon-mask.svg");
@@ -387,6 +396,25 @@ div#account-options > ul > li > a {
     }
 }
 
+/* 下拉菜单 */
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] ul li ul {
+    border-end-start-radius: 0.25rem;
+    border-end-end-radius: 0.25rem;
+    border: solid var(--thin-border-width) rgb(var(--general-border-color));
+}
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] ul li ul {
+    left: unset;
+    right: 0;
+}
+
+:is(#top-bar, #u-top-bar) div[class*="top-bar"] ul li ul li a {
+    box-shadow: none;
+    padding: 0.5rem 1rem;
+    line-height: 1;
+}
+
 /* 侧边导航栏 */
 
 :is(#side-bar, #u-side-bar)::before,
@@ -533,6 +561,27 @@ p {
     margin-block: 1em;
 }
 
+h1 {
+    font-size: 1.5em;
+    border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
+}
+
+h2 {
+    font-size: 1.25em;
+}
+
+h3 {
+    font-size: 1.125em;
+}
+
+h4, h5, h6 {
+    font-size: 1em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-block: 1.5em 0.5rem;
+}
+
 #page-options-container {
     position: relative;
     z-index: 2;
@@ -564,16 +613,18 @@ p {
 
     animation: title-toggle linear both;
     animation-timeline: --title-view;
-    animation-range: exit 100% exit 100%;
+    animation-range: exit 200% exit 200%;
 }
 
 .title-content {
     display: flex;
     align-items: center;
+    padding-block: 1rem;
     gap: 1.5em;
 
     .meta-title {
         flex-grow: 1;
+        padding-block: 0;
     }
 
     .button-bar {
@@ -597,6 +648,35 @@ p {
 
             &:hover {
                 background-color: rgb(var(--basalt-secondary-color));
+            }
+
+            &::before {
+                content: "";
+                display: inline-block;
+                width: var(--true-font-size);
+                height: var(--true-font-size);
+                margin-right: 0.25em;
+                background-color: currentColor;
+                vertical-align: center;
+                mask-size: contain;
+                mask-position: center;
+                mask-repeat: no-repeat;
+            }
+
+            &.history::before {
+                mask-image: url("https://hormress.github.io/Parallel/branch/netizen/images/history-icon.svg");
+            }
+
+            &.edit::before {
+                mask-image: url("https://hormress.github.io/Parallel/branch/netizen/images/edit-icon.svg");
+            }
+
+            &.source::before {
+                mask-image: url("https://hormress.github.io/Parallel/branch/netizen/images/source-icon.svg");
+            }
+
+            &.discuss::before {
+                mask-image: url("https://hormress.github.io/Parallel/branch/netizen/images/discuss-icon-dark.svg");
             }
         }
     }
@@ -652,6 +732,14 @@ p {
             }
         }
     }
+
+    .button-bar {
+        font-size: 0;
+
+        a {
+            padding: 0.5rem;
+        }
+    }
 }
 
 @media (max-width: 768px) {
@@ -675,4 +763,20 @@ p {
     to {
         --title-mode: fixed;
     }
+}
+
+.rate-for-entry {
+    float: right;
+    padding: 0 0 1em 1em;
+    font-size: 0.85em;
+}
+
+.rate-for-entry::before {
+    content: var(--rate-for-entry-text);
+    display: block;
+}
+
+.hatnote {
+    font-size: 0.85em;
+    margin-left: 2em;
 }
