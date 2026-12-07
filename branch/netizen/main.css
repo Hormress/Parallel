@@ -76,6 +76,8 @@
     --side-bar-width: unset;
     --side-bar-link-font-size: var(--true-font-size);
 
+    --rate-module-background-color: 0, 0, 0, 0;
+
     --set-safari-mode-disabled: set;
 
     /* 字体 */
@@ -86,6 +88,9 @@
     --header-font: var(--font-family-serif);
     --title-font: var(--font-family-serif);
     --UI-font: var(--font-family-sans);
+
+    /* 本地化 */
+    --rate-for-entry-text: "为条目评分";
 
     /* 图标 */
     --user-icon-mask: url("https://hormress.github.io/Parallel/branch/netizen/images/user-icon-mask.svg");
@@ -758,4 +763,20 @@ h1, h2, h3, h4, h5, h6 {
     to {
         --title-mode: fixed;
     }
+}
+
+.rate-for-entry {
+    float: right;
+    padding: 0 0 1em 1em;
+    font-size: 0.85em;
+}
+
+.rate-for-entry::before {
+    content: var(--rate-for-entry-text);
+    display: block;
+}
+
+.hatnote {
+    font-size: 0.85em;
+    margin-left: 2em;
 }
