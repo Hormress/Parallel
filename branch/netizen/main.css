@@ -817,24 +817,16 @@ div.creditHorm .foldable-list-container div.page-rate-widget-box .creditButton >
 }
 
 div.page-rate-widget-box .rate-points {
+    display: block;
+    align-self: center;
     font-size: 0.85em;
     font-weight: 400;
 }
 
 .page-rate-widget-box .number {
+    padding: 0 0 0 0.5em;
     font-size: var(--true-font-size);
     font-weight: 700;
-}
-
-.rate-for-entry {
-    float: right;
-    padding: 0 0 1em 1em;
-    font-size: 0.85em;
-}
-
-.rate-for-entry::before {
-    content: var(--rate-for-entry-text);
-    display: block;
 }
 
 .hatnote {
