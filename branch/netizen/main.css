@@ -808,6 +808,7 @@ div.page-rate-widget-box span.btn.ratedown > a:is(:hover, :focus) {
 div.creditHorm .foldable-list-container div.page-rate-widget-box .creditButton > p > a {
     box-shadow: none;
     transition: background-color ease 0.125s;
+    border-radius: 50%;
 }
 
 div.creditHorm .foldable-list-container div.page-rate-widget-box .creditButton > p > a:is(:hover, :focus) {
