@@ -805,12 +805,12 @@ div.page-rate-widget-box span.btn.ratedown > a:is(:hover, :focus) {
     box-shadow: 0 var(--thin-border-width) 0 rgb(var(--rate-module-downvote-color));
 }
 
-div.creditHorm .foldable-list-container div.page-rate-widget-box span.btn.ratedown > a {
+div.creditHorm .foldable-list-container div.page-rate-widget-box .creditButton > p > a {
     box-shadow: none;
     transition: background-color ease 0.125s;
 }
 
-div.creditHorm .foldable-list-container div.page-rate-widget-box span.btn.ratedown > a:is(:hover, :focus) {
+div.creditHorm .foldable-list-container div.page-rate-widget-box .creditButton > p > a:is(:hover, :focus) {
     box-shadow: none;
     background-color: rgb(var(--basalt-primary-color));
 }
