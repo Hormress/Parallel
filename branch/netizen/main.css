@@ -596,6 +596,9 @@ p {
 
 h1 {
     font-size: 1.5em;
+}
+
+#page-content h1 {
     border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
 }
 
