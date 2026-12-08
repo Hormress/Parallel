@@ -71,6 +71,10 @@
 
     --main-content-width: 67.5rem;
     --main-content-top-margin: 1.5rem;
+    --main-content-bottom-margin: 0rem;
+    --footer-border-color: var(--bottom-area-background-color);
+    --bottom-area-background-color: var(--basalt-secondary-color);
+
     --base-font-size: 1.1rem;
 
     --side-bar-width: unset;
@@ -110,8 +114,36 @@
     }
 }
 
+/* 框架 */
+
 body {
     line-height: 1.75;
+}
+
+#main-content {
+    width: auto;
+    max-width: 100%;
+}
+
+#page-title,
+#breadcrumbs,
+#page-content,
+#page-content ~ .page-tags {
+    margin-inline: auto;
+    width: var(--main-content-width);
+    max-width: calc(100% - var(--main-content-side-margin) * 2);
+}
+
+#page-options-container,
+#action-area {
+    padding-inline: max(calc(50% - var(--main-content-width) / 2), var(--main-content-side-margin));
+    background-color: rgb(var(--basalt-secondary-color));
+}
+
+#page-options-container {
+    margin-block-start: 4rem;
+    padding-block-start: 2rem;
+    border-block-start: solid var(--thin-border-width) rgb(var(--basalt-tertiary-color));
 }
 
 /* 版头 */
@@ -586,7 +618,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 #page-options-container ~ #action-area {
-    margin-top: -6rem;
+    margin-top: 0;
     padding-top: 7.5rem;
 }
 
