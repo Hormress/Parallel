@@ -75,6 +75,7 @@
     --main-content-bottom-margin: 0rem;
     --footer-border-color: var(--bottom-area-background-color);
     --bottom-area-background-color: var(--basalt-secondary-color);
+    --bottom-area-text-color: var(--basalt-main-text-color);
 
     --footnote-background-color: var(--basalt-background-color);
 
@@ -96,6 +97,7 @@
     --footnote-text: "注释";
     --reference-text: "参考";
     --bibitem-text: "Ref. ";
+    --page-tags-text: "分类：";
 
     /* 图标 */
     --user-icon-mask: url("https://hormress.github.io/Parallel/branch/netizen/images/user-icon-mask.svg");
@@ -137,16 +139,109 @@ body {
     max-width: calc(100% - var(--main-content-side-margin) * 2);
 }
 
+.page-tags::before {
+    content: var(--page-tags-text);
+    display: block;
+    font-weight: 700;
+    font-size: 0.875em;
+}
+
+#main-content > .page-tags > span {
+    gap: 0.5em;
+    font-size: 0.875em;
+}
+
+#main-content > .page-tags > span a {
+    color: inherit;
+    padding: 0.25em 0.75em;
+    background-color: rgb(var(--basalt-background-color));
+    box-shadow: 0 0 0 var(--thin-border-width) rgb(var(--basalt-tertiary-color));
+    border-radius: 1000rem;
+    line-height: 1.2;
+}
+
+#main-content > .page-tags > span a:where([href*="%E5%8E%9F%E5%88%9B"]) {
+    --basalt-focus-color: 225, 75, 75;
+    background-color: rgb(var(--basalt-focus-color), 0.15);
+}
+
 #page-options-container,
-#action-area {
+#action-area,
+#footer,
+div#license-area {
     padding-inline: max(calc(50% - var(--main-content-width) / 2), var(--main-content-side-margin));
     background-color: rgb(var(--basalt-secondary-color));
 }
 
+div#license-area {
+    padding-block: 0 2rem;
+    text-align: left;
+}
+
 #page-options-container {
+    position: relative;
     margin-block-start: 4rem;
     padding-block-start: 2rem;
     border-block-start: solid var(--thin-border-width) rgb(var(--basalt-tertiary-color));
+    z-index: 2;
+}
+
+#page-options-bottom {
+    border: solid var(--thin-border-width) rgb(var(--basalt-tertiary-color));
+}
+
+#page-options-bottom:has(~ #page-options-bottom-2:not([style*="none"])) {
+    border-bottom: none;
+}
+
+#page-options-bottom-2 {
+    border: solid var(--thin-border-width) rgb(var(--basalt-tertiary-color));
+    border-top: none;
+}
+
+#page-options-container ~ #action-area {
+    margin-top: 0;
+    padding-top: 7.5rem;
+}
+
+#footer {
+    display: block !important;
+    padding-top: 3.5rem;
+}
+
+#footer .options {
+    order: -1;
+    margin-right: 0;
+    padding-right: 0;
+    margin-bottom: 1rem;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+#footer .options::after {
+    content: "";
+    display: block;
+    background-color: rgb(var(--basalt-tertiary-color));
+    height: var(--thin-border-width);
+    flex-grow: 1;
+}
+
+#footer .options a {
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    line-height: 1;
+    transition: background-color ease 0.125s;
+}
+
+#footer .options a:is(:hover, :focus) {
+    text-decoration: none;
+    background-color: rgb(var(--basalt-primary-color));
+}
+
+#footer > a:last-child {
+    color: rgb(var(--link-color));
+    font-weight: 700;
 }
 
 /* 版头 */
@@ -616,16 +711,6 @@ h4, h5, h6 {
 
 h1, h2, h3, h4, h5, h6 {
     margin-block: 1.5em 0.5rem;
-}
-
-#page-options-container {
-    position: relative;
-    z-index: 2;
-}
-
-#page-options-container ~ #action-area {
-    margin-top: 0;
-    padding-top: 7.5rem;
 }
 
 sup.footnoteref a.footnoteref::before {
