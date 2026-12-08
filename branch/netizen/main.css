@@ -1110,7 +1110,7 @@ div.page-rate-widget-box .rate-points {
 
 .float-toc {
     position: fixed;
-    bottom: 0.5rem;
+    bottom: 0;
     right: 0.5rem;
     z-index: 9;
 
@@ -1120,6 +1120,7 @@ div.page-rate-widget-box .rate-points {
         width: 2.5rem;
         height: 2.5rem;
         margin-left: auto;
+        margin-block: 0.5rem;
         font-size: 0;
         background-color: rgb(var(--basalt-background-color));
         border: solid var(--thin-border-width) rgb(var(--basalt-tertiary-color));
@@ -1142,7 +1143,6 @@ div.page-rate-widget-box .rate-points {
         }
 
         .collapsible-block-unfolded-link & {
-            margin-block: 0.5rem;
 
             &::before {
                 mask-image: var(--vote-cancel-mask);
