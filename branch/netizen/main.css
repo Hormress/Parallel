@@ -1289,7 +1289,7 @@ div.page-rate-widget-box .rate-points {
         }
     }
 
-    h1 {
+    #page-content & h1 {
         display: none;
     }
 }
