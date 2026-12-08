@@ -32,6 +32,7 @@
     --basalt-sub-text-color: 155, 154, 162;
 
     --general-border-color: var(--basalt-tertiary-color);
+    --base-font-size: 1.1rem;
 
     --base-header-height: 0rem;
     --header-final-height: 3.5rem;
@@ -71,7 +72,11 @@
 
     --main-content-width: 67.5rem;
     --main-content-top-margin: 1.5rem;
-    --base-font-size: 1.1rem;
+    --main-content-bottom-margin: 0rem;
+    --footer-border-color: var(--bottom-area-background-color);
+    --bottom-area-background-color: var(--basalt-secondary-color);
+
+    --footnote-background-color: var(--basalt-background-color);
 
     --side-bar-width: unset;
     --side-bar-link-font-size: var(--true-font-size);
@@ -88,7 +93,9 @@
     --UI-font: var(--font-family-sans);
 
     /* 本地化 */
-    --rate-for-entry-text: "为条目评分";
+    --footnote-text: "注释";
+    --reference-text: "参考";
+    --bibitem-text: "Ref. ";
 
     /* 图标 */
     --user-icon-mask: url("https://hormress.github.io/Parallel/branch/netizen/images/user-icon-mask.svg");
@@ -110,8 +117,36 @@
     }
 }
 
+/* 框架 */
+
 body {
     line-height: 1.75;
+}
+
+#main-content {
+    width: auto;
+    max-width: 100%;
+}
+
+#page-title,
+#breadcrumbs,
+#page-content,
+#page-content ~ .page-tags {
+    margin-inline: auto;
+    width: var(--main-content-width);
+    max-width: calc(100% - var(--main-content-side-margin) * 2);
+}
+
+#page-options-container,
+#action-area {
+    padding-inline: max(calc(50% - var(--main-content-width) / 2), var(--main-content-side-margin));
+    background-color: rgb(var(--basalt-secondary-color));
+}
+
+#page-options-container {
+    margin-block-start: 4rem;
+    padding-block-start: 2rem;
+    border-block-start: solid var(--thin-border-width) rgb(var(--basalt-tertiary-color));
 }
 
 /* 版头 */
@@ -561,6 +596,9 @@ p {
 
 h1 {
     font-size: 1.5em;
+}
+
+#page-content h1 {
     border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
 }
 
@@ -586,8 +624,149 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 #page-options-container ~ #action-area {
-    margin-top: -6rem;
+    margin-top: 0;
     padding-top: 7.5rem;
+}
+
+sup.footnoteref a.footnoteref::before {
+    content: "[";
+}
+
+sup.footnoteref a.footnoteref::after {
+    content: "]";
+}
+
+a.bibcite::before {
+    content: var(--bibitem-text);
+}
+
+.bibitems,
+.footnotes-footer {
+    margin: 0 0 calc(var(--true-font-size)) 0;
+    padding: 0;
+    background-color: transparent;
+}
+
+.bibitems .title,
+.footnotes-footer .title {
+    width: auto;
+    margin-inline: 0;
+    margin-block: 1.5em 0.5rem;
+    padding: 0;
+    color: inherit;
+    background-color: transparent;
+    font-size: 1.5em;
+    font-family: var(--title-font);
+    line-height: 1.25;
+    border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
+    position: static;
+}
+
+.bibitems .bibitem {
+    font-size: 0.875em;
+    font-family: var(--body-font);
+    text-indent: 0;
+    margin: 0;
+    margin-left: 1em;
+}
+
+.footnotes-footer .footnote-footer {
+    display: list-item;
+    list-style: decimal;
+    font-size: 0.875em;
+    font-family: var(--body-font);
+    text-indent: 0;
+    margin: 0;
+    margin-left: 2em;
+}
+
+.bibitems:has(> .bibitem:nth-child(21)),
+.footnotes-footer:has(> .footnote-footer:nth-child(21)) {
+    column-width: 30em;
+    column-gap: 3em;
+}
+
+.footnotes-footer .footnote-footer > a:first-child {
+    position: relative;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    margin-right: -0.25rem;
+    font-weight: inherit;
+    font-family: inherit;
+    font-size: 0;
+}
+
+.footnotes-footer .footnote-footer > a:first-child::before {
+    content: "↑";
+    font-size: calc(var(--true-font-size) * 0.875);
+}
+
+.bibitems::before,
+.footnotes-footer::before,
+.bibitems .bibitem::after,
+.footnotes-footer .footnote-footer > a:first-child::after {
+    display: none;
+}
+
+.bibitems .bibitem::before {
+    content: var(--bibitem-text);
+}
+
+.bibitems .bibitem::first-letter {
+    font-size: inherit;
+}
+
+#odialog-hovertips {
+    z-index: var(--_z-index) !important;
+    --_z-index: 8;
+}
+
+.hovertip {
+    --_border: solid var(--thin-border-width) rgb(var(--basalt-tertiary-color));
+}
+
+.hovertip .content .footnote,
+.hovertip .content .reference {
+    padding-inline: 0.5em;
+    padding-block-end: 0.25em;
+    min-width: 18rem;
+}
+
+.hovertip .content .footnote::before,
+.hovertip .content .reference::before {
+    display: none;
+}
+
+.hovertip .content .footnote .f-heading,
+.hovertip .content .reference .r-heading {
+    position: static;
+    padding-inline: 0;
+    padding-block-end: calc(var(--true-font-size) * 0.5);
+    font-size: 0;
+    color: transparent;
+    background-color: transparent;
+}
+
+.hovertip .content .footnote .f-heading::before {
+    content: var(--footnote-text);
+    color: rgb(var(--basalt-main-text-color));
+    font-size: var(--true-font-size);
+}
+
+.hovertip .content .reference .r-heading::before {
+    content: var(--reference-text);
+    color: rgb(var(--basalt-main-text-color));
+    font-size: var(--true-font-size);
+}
+
+.hovertip .content .footnote .f-content,
+.hovertip .content .reference .r-content {
+    padding-inline: 0;
+}
+
+.hovertip .content .footnote .f-footer,
+.hovertip .content .reference .r-footer {
+    display: none;
 }
 
 /* 元素 */
@@ -805,35 +984,28 @@ div.page-rate-widget-box span.btn.ratedown > a:is(:hover, :focus) {
     box-shadow: 0 var(--thin-border-width) 0 rgb(var(--rate-module-downvote-color));
 }
 
-div.creditHorm .foldable-list-container div.page-rate-widget-box span.btn.ratedown > a {
+div.creditHorm .foldable-list-container div.page-rate-widget-box .creditButton > p > a {
     box-shadow: none;
     transition: background-color ease 0.125s;
+    border-radius: 50%;
 }
 
-div.creditHorm .foldable-list-container div.page-rate-widget-box span.btn.ratedown > a:is(:hover, :focus) {
+div.creditHorm .foldable-list-container div.page-rate-widget-box .creditButton > p > a:is(:hover, :focus) {
     box-shadow: none;
     background-color: rgb(var(--basalt-primary-color));
 }
 
 div.page-rate-widget-box .rate-points {
+    display: block;
+    align-self: center;
     font-size: 0.85em;
     font-weight: 400;
 }
 
 .page-rate-widget-box .number {
+    padding: 0 0 0 0.5em;
     font-size: var(--true-font-size);
     font-weight: 700;
-}
-
-.rate-for-entry {
-    float: right;
-    padding: 0 0 1em 1em;
-    font-size: 0.85em;
-}
-
-.rate-for-entry::before {
-    content: var(--rate-for-entry-text);
-    display: block;
 }
 
 .hatnote {
