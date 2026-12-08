@@ -694,6 +694,7 @@ h1 {
 }
 
 #page-content h1 {
+    display: flow-root;
     border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
 }
 
@@ -1096,6 +1097,58 @@ div.page-rate-widget-box .rate-points {
 .hatnote {
     font-size: 0.85em;
     margin-left: 2em;
+}
+
+/* 表格与信息栏 */
+
+:is(:where(#page-content) table:not(.form), table.wiki-content-table) th {
+    color: inherit;
+    border-color: rgb(var(--general-border-color));
+    background-color: rgb(var(--basalt-secondary-color));
+    font-family: inherit;
+}
+
+.infobox {
+    width: 20rem;
+    border: solid var(--thin-border-width) rgb(var(--general-border-color));
+    padding: 0.5rem;
+    float: right;
+    margin: 1em;
+    margin-right: 0;
+
+    .heading {
+        padding: 0.25rem;
+        background-color: rgb(var(--basalt-secondary-color));
+        text-align: center;
+        font-weight: 700;
+
+        p {
+            margin-block: 0;
+        }
+    }
+
+    table {
+        width: 100%;
+
+        tr > :nth-child(1) {
+            min-width: 6em;
+        }
+        
+        th, td {
+            padding: 0.25em 0.5em;
+            border: none;
+            background-color: transparent;
+            text-align: inherit;
+        }
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .infobox {
+        width: unset;
+        float: none;
+        margin: 0;
+    }
 }
 
 /* 目录 */
