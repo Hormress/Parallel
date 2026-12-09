@@ -693,8 +693,8 @@ h1 {
     font-size: 1.5em;
 }
 
-#page-content h1 {
-    display: flow-root;
+:where(#page-content) h1 {
+    overflow: auto;
     border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
 }
 
@@ -1028,6 +1028,19 @@ a.bibcite::before {
     }
 }
 
+:is(#breadcrumbs, .pseudocrumbs) {
+    font-size: 0;
+
+    &::before {
+        content: "< ";
+        font-size: calc(var(--true-font-size) * 0.875);
+    }
+
+    a {
+        font-size: calc(var(--true-font-size) * 0.875);
+    }
+}
+
 div.page-rate-widget-box,
 div.rate-box-with-credit-button {
     padding-block: var(--thin-border-width);
@@ -1131,7 +1144,7 @@ div.page-rate-widget-box .rate-points {
         width: 100%;
 
         tr > :nth-child(1) {
-            min-width: 6em;
+            width: 5em;
         }
         
         th, td {
