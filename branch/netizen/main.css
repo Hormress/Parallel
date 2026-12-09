@@ -1062,6 +1062,7 @@ a.bibcite::before {
 }
 
 :is(.image-block, .scp-image-block) {
+    margin: 1em;
     background-color: transparent;
     border-bottom: none;
 
@@ -1073,6 +1074,21 @@ a.bibcite::before {
         padding: 0.25rem;
         background-color: transparent;
         text-align: inherit;
+    }
+
+    &.block-right {
+        margin: 1em;
+        margin-right: 0;
+    }
+
+    &.block-left {
+        margin: 1em;
+        margin-left: 0;
+    }
+
+    &.block-center {
+        margin: 1em;
+        margin-inline: 0;
     }
 }
 
@@ -1144,7 +1160,7 @@ div.page-rate-widget-box .rate-points {
 
 .hatnote {
     font-size: 0.85em;
-    margin-left: 2em;
+    text-indent: 2em;
 }
 
 /* 表格与信息栏 */
@@ -1195,7 +1211,7 @@ div.page-rate-widget-box .rate-points {
     .infobox {
         width: unset;
         float: none;
-        margin: 0;
+        margin-inline: 0;
     }
 }
 
