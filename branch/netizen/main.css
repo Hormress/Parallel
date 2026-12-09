@@ -32,6 +32,7 @@
     --basalt-sub-text-color: 155, 154, 162;
 
     --general-border-color: var(--basalt-tertiary-color);
+    --hr-color: var(--basalt-tertiary-color);
     --base-font-size: 1.1rem;
 
     --base-header-height: 0rem;
@@ -142,6 +143,7 @@ body {
 .page-tags::before {
     content: var(--page-tags-text);
     display: block;
+    margin-top: 3rem;
     font-weight: 700;
     font-size: 0.875em;
 }
@@ -162,7 +164,7 @@ body {
 
 #main-content > .page-tags > span a:where([href*="%E5%8E%9F%E5%88%9B"]) {
     --basalt-focus-color: 225, 75, 75;
-    background-color: rgb(var(--basalt-focus-color), 0.15);
+    background-color: rgb(var(--basalt-focus-color), 0.075);
 }
 
 #page-options-container,
@@ -694,8 +696,11 @@ h1 {
 }
 
 :where(#page-content) h1 {
-    overflow: auto;
     border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
+}
+
+:where(#page-content) :is(h1, h2, h3, h4, h5, h6) {
+    display: flow-root;
 }
 
 h2 {
@@ -712,6 +717,13 @@ h4, h5, h6 {
 
 h1, h2, h3, h4, h5, h6 {
     margin-block: 1.5em 0.5rem;
+}
+
+hr, .divhr {
+    margin: 1em 0;
+    height: var(--thin-border-width);
+    border-radius: 0;
+    overflow: auto;
 }
 
 sup.footnoteref a.footnoteref::before {
@@ -864,7 +876,7 @@ a.bibcite::before {
     border: none;
 }
 
-#page-title:has(~ #page-content .title-sentinel) {
+:is(#page-title, #breadcrumbs):has(~ #page-content .title-sentinel) {
     display: none;
 }
 
@@ -1032,12 +1044,51 @@ a.bibcite::before {
     font-size: 0;
 
     &::before {
-        content: "< ";
+        content: "<";
         font-size: calc(var(--true-font-size) * 0.875);
+        font-weight: normal;
+        margin-inline-end: 0.25em;
     }
 
     a {
         font-size: calc(var(--true-font-size) * 0.875);
+
+        ~ a::before {
+            content: "|";
+            color: rgb(var(--basalt-main-text-color));
+            margin-inline: 0.25em;
+        }
+    }
+}
+
+:is(.image-block, .scp-image-block) {
+    margin: 1em;
+    background-color: transparent;
+    border-bottom: none;
+
+    img.image {
+        border-radius: 0.25rem;
+    }
+
+    .scp-image-caption {
+        padding: 0.25rem;
+        background-color: transparent;
+        text-align: inherit;
+    }
+
+    &.block-right {
+        margin: 1em;
+        margin-right: 0;
+    }
+
+    &.block-left {
+        margin: 1em;
+        margin-left: 0;
+    }
+
+    &.block-center {
+        margin: 1em;
+        margin-inline: 0;
     }
 }
 
@@ -1109,7 +1160,7 @@ div.page-rate-widget-box .rate-points {
 
 .hatnote {
     font-size: 0.85em;
-    margin-left: 2em;
+    text-indent: 2em;
 }
 
 /* 表格与信息栏 */
@@ -1160,7 +1211,7 @@ div.page-rate-widget-box .rate-points {
     .infobox {
         width: unset;
         float: none;
-        margin: 0;
+        margin-inline: 0;
     }
 }
 
