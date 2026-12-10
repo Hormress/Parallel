@@ -823,7 +823,7 @@ a.bibcite::before {
     --_border: solid var(--thin-border-width) rgb(var(--basalt-tertiary-color));
 }
 
-.hovertip .content:has(.footnote, .referenct) {
+.hovertip .content:has(:is(.footnote, .reference)) {
     max-width: min(36rem, 80dvw);
     min-width: min(18rem, 50dvw);
 }
