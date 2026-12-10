@@ -827,7 +827,7 @@ a.bibcite::before {
 .hovertip .content .reference {
     padding-inline: 0.5em;
     padding-block-end: 0.25em;
-    min-width: 18rem;
+    min-width: min(18rem, 50dvw);
 }
 
 .hovertip .content .footnote::before,
@@ -1163,6 +1163,16 @@ div.page-rate-widget-box .rate-points {
     text-indent: 2em;
 }
 
+/* 行内元素 */
+
+.serif {
+    font-family: var(--font-family-serif);
+}
+
+.small {
+    font-size: 0.875em;
+}
+
 /* 表格与信息栏 */
 
 :is(:where(#page-content) table:not(.form), table.wiki-content-table) th {
@@ -1203,6 +1213,7 @@ div.page-rate-widget-box .rate-points {
             border: none;
             background-color: transparent;
             text-align: inherit;
+            vertical-align: top;
         }
     }
 }
