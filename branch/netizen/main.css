@@ -824,6 +824,7 @@ a.bibcite::before {
 }
 
 .hovertip .content:has(.footnote, .referenct) {
+    max-width: min(36rem, 80dvw);
     min-width: min(18rem, 50dvw);
 }
 
