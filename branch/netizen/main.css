@@ -102,6 +102,15 @@
     --bibitem-text: "Ref. ";
     --page-tags-text: "分类：";
 
+    --cc-by-text: "署名";
+    --cc-by-nc-text: "署名-非商业性使用";
+    --cc-by-nc-nd-text: "署名-非商业性使用-禁止演绎";
+    --cc-by-nc-sa-text: "署名-非商业性使用-相同方式共享";
+    --cc-by-nd-text: "署名-禁止演绎";
+    --cc-by-sa-text: "署名-相同方式共享";
+    --cc-zero-text: "公共领域";
+    --arr-text: "保留所有权利";
+
     /* 图标 */
     --user-icon-mask: url("https://hormress.github.io/Parallel/branch/netizen/images/user-icon-mask.svg");
     --note-icon-mask: url("https://hormress.github.io/Parallel/branch/netizen/images/note-icon-mask.svg");
@@ -728,6 +737,160 @@ div.scpnet-interwiki-wrapper {
 
 :is(#side-bar, #u-side-bar) .side-block.media .menu-item a:hover::before {
     background-color: rgb(var(--side-bar-icon-color-hover));
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license br {
+    display: none;
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license > div[style*="center"] {
+    margin-block: 1.5rem 1rem;
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license a[href*="https://creativecommons.org/licenses/"] {
+    display: block;
+    color: inherit;
+    padding: 0.5em 1em;
+    border-radius: 0.25em;
+    width: max-content;
+    margin: 0 auto;
+    transition: background-color ease 0.125s;
+
+    &:hover, &:focus {
+        background-color: rgb(var(--basalt-secondary-color));
+        text-decoration: none;
+    }
+
+    img {
+        display: none;
+    }
+
+    &::before {
+        content: "";
+        display: block;
+        width: 7.5rem;
+        aspect-ratio: 3 / 1;
+        margin: 0 auto;
+        background-color: currentColor;
+    }
+
+    &::after {
+        display: block;
+        text-align: center;
+        font-size: 0.875em;
+    }
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license a[href*="/by/"] {
+    &::before {
+        mask-image: 
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-logo"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-by");
+        mask-size: auto 80%;
+        mask-position: 30%, 70%;
+        mask-repeat: no-repeat;
+    }
+
+    &::after {
+        content: var(--cc-by-text);
+    }
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license a[href*="/by-nc/"] {
+    &::before {
+        mask-image: 
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-logo"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-by"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-nc");
+        mask-size: auto 80%;
+        mask-position: 10%, 50%, 90%;
+        mask-repeat: no-repeat;
+    }
+
+    &::after {
+        content: var(--cc-by-nc-text);
+    }
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license a[href*="/by-nc-nd/"] {
+    &::before {
+        mask-image: 
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-logo"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-by"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-nc"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-nd");
+        mask-size: auto 70%;
+        mask-position: 1%, 33%, 66%, 99%;
+        mask-repeat: no-repeat;
+    }
+
+    &::after {
+        content: var(--cc-by-nc-nd-text);
+    }
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license a[href*="/by-nc-sa/"] {
+    &::before {
+        mask-image: 
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-logo"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-by"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-nc"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-sa");
+        mask-size: auto 70%;
+        mask-position: 1%, 33%, 66%, 99%;
+        mask-repeat: no-repeat;
+    }
+
+    &::after {
+        content: var(--cc-by-nc-sa-text);
+    }
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license a[href*="/by-nd/"] {
+    &::before {
+        mask-image: 
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-logo"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-by"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-nd");
+        mask-size: auto 80%;
+        mask-position: 10%, 50%, 90%;
+        mask-repeat: no-repeat;
+    }
+
+    &::after {
+        content: var(--cc-by-nd-text);
+    }
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license a[href*="/by-sa/"] {
+    &::before {
+        mask-image: 
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-logo"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-by"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-sa");
+        mask-size: auto 80%;
+        mask-position: 10%, 50%, 90%;
+        mask-repeat: no-repeat;
+    }
+
+    &::after {
+        content: var(--cc-by-sa-text);
+    }
+}
+
+:is(#side-bar, #u-side-bar) .side-block.license a[href*="/zero/"] {
+    &::before {
+        mask-image: 
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-logo"),
+            url("https://hormress.github.io/Parallel/images/cc-icons.svg#cc-zero");
+        mask-size: auto 80%;
+        mask-position: 30%, 70%;
+        mask-repeat: no-repeat;
+    }
+
+    &::after {
+        content: var(--cc-zero-text);
+    }
 }
 
 /* 页面主体 */
