@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            @import url('https://hormress.github.io/Parallel/parallel-min.css');
+
+            :root {
+                --basalt-primary-color: 254, 254, 254;
+                --basalt-secondary-color: 241, 242, 244;
+                --basalt-tertiary-color: 218, 219, 222;
+                --basalt-main-text-color: 20, 20, 20;
+                --basalt-overtone: 20, 20, 20;
+                --basalt-undertone: 184, 71, 61;
+ 
+                --basalt-bright-element-color: 174, 76, 16;
+                --basalt-dark-element-color: 150, 20, 18;
+                --basalt-darker-element-color: 60, 10, 8;
+                --basalt-alternate-color: 255, 132, 0;
+                --basalt-positive-color: 24, 163, 20;
+                --basalt-negative-color: 255, 48, 48;
+                --basalt-sub-text-color: 155, 154, 162;
+
+                --base-font-size: 1.1rem;
+            }
+
+            #tool {
+                #top_text {
+                    display: grid;
+                    grid-template-columns: auto 1fr auto;
+                    align-items: center;
+                    justify-items: start;
+
+                    input {
+                        font-family: var(--mono-font);
+                    }
+                }
+
+                #bottom {
+                    margin-block-end: 1em;
+
+                    #bottom_text {
+                        display: grid;
+                        grid-template-columns: 1fr auto;
+                        align-items: center;
+                        justify-items: start;
+                    }
+
+                    #output {
+                        resize: vertical;
+                        width: 100%;
+                        box-sizing: border-box;
+                        height: 15em;
+                        font-family: var(--mono-font);
+                    }
+                }
+            }
+        </style>
+        <title>目录样式工具</title>
+    </head>
+    <body>
+        <div id="tool" class="blockquote" style="margin-block: 0;">
+            <div id="top_text">
+                <p><strong>末尾标题：</strong><tt>#toc</tt></p>
+                <input id="toc_num" type="text" value="51"></input>
+                <button id="generate">生成</button>
+            </div>
+            <div id="bottom">
+                <div id="bottom_text">
+                    <p><strong>输出：</strong></p>
+                    <button id="copy">复制</button>
+                </div>
+                <textarea id="output" type="text"></textarea>
+            </div>
+        </div>
+        <script>
+            document.getElementById('generate').addEventListener('click', () => {
+                const input = document.getElementById('toc_num').value;
+                let output = `[[module CSS]]\nbody {`;
+                for (let i = 51; i < Number(input) + 1; i++) {
+                    output += `\n    timeline-scope: --toc${i};`;
+                }
+                output += `\n}\n`;
+                for (let i = 51; i < Number(input) + 1; i++) {
+                    output += `\n#toc${i} {view-timeline-name: --toc${i};}`;
+                    output += `\n#toc-list > div:nth-child(${i}) {animation-timeline: --toc${i - 1}, --toc${i};}`;
+                }
+                output += `\n[[/module]]`;
+                document.getElementById('output').value = output;
+            });
+
+            document.getElementById('generate').addEventListener('click', async () => {
+                const output = document.getElementById('output').value;
+                await navigator.clipboard.writeText(output);
+            });
+        </script>
+    </body>
+</html>
