@@ -84,6 +84,7 @@
     --side-bar-link-font-size: var(--true-font-size);
     --side-bar-icon-color-bilibili: 52, 208, 244;
     --side-bar-icon-color-hover: var(--basalt-undertone);
+    --base-side-bar-width: 16rem;
 
     --set-safari-mode-disabled: set;
 
@@ -456,7 +457,7 @@ div#account-options > ul > li > a {
 }
 
 :is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p:hover,
-:root:has(#side-bar .close-menu:hover) :is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p {
+:root:has(:is(#side-bar, #u-side-bar) .close-menu:hover) :is(#top-bar, #u-top-bar) div.mobile-top-bar .open-menu p {
     background-color: rgb(var(--basalt-secondary-color));
 }
 
@@ -509,7 +510,7 @@ div#account-options > ul > li > a {
 }
 
 :is(#side-bar, #u-side-bar) a.close-menu,
-:is(#side-bar, #u-side-bar):target a.close-menu {
+:root:has(#side-bar:target) :is(#side-bar, #u-side-bar) a.close-menu {
     display: block;
     position: fixed;
     top: 0.5rem;
@@ -518,16 +519,17 @@ div#account-options > ul > li > a {
     height: var(--header-button-width);
 }
 
-:is(#side-bar, #u-side-bar):not(:target) a.close-menu {
+:root:has(#side-bar:not(:target)) :is(#side-bar, #u-side-bar) a.close-menu {
     display: none;
 }
 
-:is(#side-bar, #u-side-bar):target a.close-menu {
+:root:has(#side-bar:target) :is(#side-bar, #u-side-bar) a.close-menu {
     display: block;
 }
 
 @media (max-width: 1024px) {
-    :is(#side-bar, #u-side-bar) a.close-menu, :is(#side-bar, #u-side-bar):target a.close-menu {
+    :is(#side-bar, #u-side-bar) a.close-menu,
+    :root:has(#side-bar:target) :is(#side-bar, #u-side-bar) a.close-menu {
         transition: none;
         min-width: unset;
         left: var(--header-padding);
@@ -575,13 +577,14 @@ div#account-options > ul > li > a {
     direction: inherit;
     clip-path: inset(-1000% -1000% 100% -1000%);
     transition: clip-path ease 0.25s;
+    overflow-y: auto;
 }
 
 :is(#side-bar, #u-side-bar):is(:hover, :focus-within) {
     left: 0.5rem;
 }
 
-:is(#side-bar, #u-side-bar):target {
+:root:has(#side-bar:target) :is(#side-bar, #u-side-bar) {
     display: flex;
     left: 0.5rem;
     width: auto;
@@ -591,11 +594,11 @@ div#account-options > ul > li > a {
 
 @media only screen and (max-width: 1024px) {
     :is(#side-bar, #u-side-bar),
-    :is(#side-bar, #u-side-bar):target {
+    :root:has(#side-bar:target) :is(#side-bar, #u-side-bar) {
         margin-top: var(--header-final-height);
     }
 
-    :is(#side-bar, #u-side-bar):is(:hover, :focus-within):not(:target) {
+    :root:has(#side-bar:not(:target)) :is(#side-bar, #u-side-bar):is(:hover, :focus-within) {
         left: 0.5rem;
     }
 }
@@ -692,7 +695,7 @@ div#account-options > ul > li > a {
 :is(#side-bar, #u-side-bar, #interwiki) .menu-item,
 :is(#side-bar, #u-side-bar, #interwiki) .side-block,
 div.scpnet-interwiki-wrapper {
-    width: 16rem;
+    width: var(--base-side-bar-width);
     box-sizing: border-box;
 }
 
@@ -891,6 +894,10 @@ div.scpnet-interwiki-wrapper {
     &::after {
         content: var(--cc-zero-text);
     }
+}
+
+:root:has(#u-side-bar) #side-bar {
+    display: none;
 }
 
 /* 页面主体 */
