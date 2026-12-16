@@ -84,6 +84,8 @@
     --side-bar-font-size: 0.925rem;
     --side-bar-link-font-size: var(--side-bar-font-size);
     --side-bar-icon-color-bilibili: 52, 208, 244;
+    --side-bar-icon-color-scp: 176, 0, 11;
+    --side-bar-icon-color-github: 20, 20, 20;
     --side-bar-icon-color-hover: var(--basalt-undertone);
     --base-side-bar-width: 16rem;
 
@@ -597,6 +599,73 @@ div#account-options > ul > li > a {
 
         .side-block {
             display: block;
+
+            &.media {
+                background-color: transparent;
+            }
+        }
+
+        .heading {
+            margin-top: 1.5em;
+        }
+
+        iframe {
+            margin-top: 1.3125em;
+        }
+    }
+
+    .side-bar-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        border-top: solid var(--thin-border-width) rgb(var(--general-border-color));
+        padding: 0.5em;
+
+        .side-block {
+            display: flex;
+            flex-wrap: wrap;
+            flex-grow: 1;
+            width: auto;
+            align-items: center;
+            background-color: transparent;
+
+            &.media {
+                width: max-content;
+                justify-content: center;
+            }
+
+            .menu-item,
+            &.media > div.menu-item {
+                width: auto;
+            }
+
+            &.media div[style="text-align: center;"] {
+                display: contents;
+            }
+
+            &.license div[style="text-align: center;"] {
+                margin-block: 0;
+            }
+
+            .heading {
+                border: none;
+                font-family: var(--body-font);
+                width: max-content;
+            }
+
+            a {
+                flex-grow: 0;
+            }
+        }
+
+        &::after {
+            content: "";
+            flex-grow: 99;
+        }
+
+        > :nth-last-child(1) {
+            justify-content: center;
+            order: 1;
         }
     }
 }
@@ -713,10 +782,6 @@ div#account-options > ul > li > a {
     border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
 }
 
-:is(#side-bar, #u-side-bar, #interwiki) .menu-item + .heading {
-    margin-top: 1.5em;
-}
-
 :is(#side-bar, #u-side-bar) .side-block.media > div.heading {
     display: block;
 }
@@ -781,6 +846,16 @@ div.scpnet-interwiki-wrapper {
 :is(#side-bar, #u-side-bar) .side-block.media .menu-item a[href*="bilibili"]::before {
     --_mask-image: url("https://hormress.github.io/SCP/image/logo/main/bilibili.svg");
     background-color: rgb(var(--side-bar-icon-color-bilibili));
+}
+
+:is(#side-bar, #u-side-bar) .side-block.media .menu-item a[href*="scp-wiki"]::before {
+    --_mask-image: url("https://hormress.github.io/SCP/image/logo/main/scpfoundation.svg");
+    background-color: rgb(var(--side-bar-icon-color-scp));
+}
+
+:is(#side-bar, #u-side-bar) .side-block.media .menu-item a[href*="github"]::before {
+    --_mask-image: url("https://hormress.github.io/SCP/image/logo/main/github.svg");
+    background-color: rgb(var(--side-bar-icon-color-github));
 }
 
 :is(#side-bar, #u-side-bar) .side-block.media .menu-item a:hover::before {
