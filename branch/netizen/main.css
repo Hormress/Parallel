@@ -123,6 +123,10 @@
     overscroll-behavior: none;
 }
 
+:root:has(html#interwiki) {
+    font-size: 16px;
+}
+
 @media (max-width: 1024px) {
     :root,
     :where(#main-content) [id] {
@@ -571,6 +575,8 @@ div#account-options > ul > li > a {
     left: 0.5rem;
     top: 0.5rem;
     width: unset;
+    min-width: var(--base-side-bar-width);
+    height: auto;
     max-height: calc(100% - var(--header-final-height) - 1rem);
     border-radius: 0.5rem;
     border: solid var(--thin-border-width) rgb(var(--general-border-color));
@@ -578,6 +584,38 @@ div#account-options > ul > li > a {
     clip-path: inset(-1000% -1000% 100% -1000%);
     transition: clip-path ease 0.25s;
     overflow-y: auto;
+
+    hr {
+        margin: 1em 0;
+    }
+
+    .side-bar-content {
+        display: grid;
+        padding: 1em;
+        border-top: solid var(--thin-border-width) rgb(var(--general-border-color));
+        grid-template-columns: repeat(auto-fit, minmax(calc(var(--base-side-bar-width) - 2em), auto));
+        justify-content: center;
+        gap: 2em;
+
+        .side-block {
+            display: block;
+        }
+    }
+}
+
+:is(#side-bar, #u-side-bar):has(.side-bar-scroll-controller) {
+    overflow: hidden;
+
+    .side-bar-scroll-controller {
+        height: 100%;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+    }
+}
+
+:is(#side-bar, #u-side-bar):has(.side-bar-content),
+:root:has(#side-bar:target) :is(#side-bar, #u-side-bar):has(.side-bar-content) {
+    width: 60dvw;
 }
 
 :is(#side-bar, #u-side-bar):is(:hover, :focus-within) {
@@ -664,12 +702,21 @@ div#account-options > ul > li > a {
     background-repeat: no-repeat;
 }
 
+:is(#side-bar, #u-side-bar) .menu-item a[href="/forum:start"] {
+    text-align: inherit;
+    font-weight: inherit;
+}
+
 :is(#side-bar, #u-side-bar, #interwiki) .heading,
 :is(#side-bar, #u-side-bar) .collapsible-block a.collapsible-block-link {
     padding-inline: 1rem;
     text-align: left;
     background-color: transparent;
     border-bottom: solid var(--thin-border-width) rgb(var(--general-border-color));
+}
+
+:is(#side-bar, #u-side-bar, #interwiki) .menu-item + .heading {
+    margin-top: 1.5em;
 }
 
 :is(#side-bar, #u-side-bar) .side-block.media > div.heading {
@@ -896,7 +943,7 @@ div.scpnet-interwiki-wrapper {
     }
 }
 
-:root:has(#u-side-bar) #side-bar {
+:root:has(#u-side-bar) :is(#side-bar, #side-bar:target) {
     display: none;
 }
 
