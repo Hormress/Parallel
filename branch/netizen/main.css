@@ -81,7 +81,8 @@
     --footnote-background-color: var(--basalt-background-color);
 
     --side-bar-width: unset;
-    --side-bar-link-font-size: var(--true-font-size);
+    --side-bar-font-size: 1rem;
+    --side-bar-link-font-size: var(--side-bar-font-size);
     --side-bar-icon-color-bilibili: 52, 208, 244;
     --side-bar-icon-color-hover: var(--basalt-undertone);
     --base-side-bar-width: 16rem;
@@ -121,10 +122,6 @@
     scroll-behavior: smooth;
     scroll-padding-top: 7.5rem;
     overscroll-behavior: none;
-}
-
-:root:has(html#interwiki) {
-    font-size: 16px;
 }
 
 @media (max-width: 1024px) {
@@ -580,6 +577,7 @@ div#account-options > ul > li > a {
     max-height: calc(100% - var(--header-final-height) - 1rem);
     border-radius: 0.5rem;
     border: solid var(--thin-border-width) rgb(var(--general-border-color));
+    font-size: var(--side-bar-font-size);
     direction: inherit;
     clip-path: inset(-1000% -1000% 100% -1000%);
     transition: clip-path ease 0.25s;
