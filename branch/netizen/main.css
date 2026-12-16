@@ -81,7 +81,7 @@
     --footnote-background-color: var(--basalt-background-color);
 
     --side-bar-width: unset;
-    --side-bar-font-size: 1rem;
+    --side-bar-font-size: 0.925rem;
     --side-bar-link-font-size: var(--side-bar-font-size);
     --side-bar-icon-color-bilibili: 52, 208, 244;
     --side-bar-icon-color-hover: var(--basalt-undertone);
