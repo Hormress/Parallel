@@ -84,8 +84,6 @@
     --side-bar-font-size: 0.925rem;
     --side-bar-link-font-size: var(--side-bar-font-size);
     --side-bar-icon-color-bilibili: 52, 208, 244;
-    --side-bar-icon-color-scp: 176, 0, 11;
-    --side-bar-icon-color-github: 20, 20, 20;
     --side-bar-icon-color-hover: var(--basalt-undertone);
     --base-side-bar-width: 16rem;
 
@@ -845,16 +843,6 @@ div.scpnet-interwiki-wrapper {
 :is(#side-bar, #u-side-bar) .side-block.media .menu-item a[href*="bilibili"]::before {
     --_mask-image: url("https://hormress.github.io/SCP/image/logo/main/bilibili.svg");
     background-color: rgb(var(--side-bar-icon-color-bilibili));
-}
-
-:is(#side-bar, #u-side-bar) .side-block.media .menu-item a[href*="scp-wiki"]::before {
-    --_mask-image: url("https://hormress.github.io/SCP/image/logo/main/scpfoundation.svg");
-    background-color: rgb(var(--side-bar-icon-color-scp));
-}
-
-:is(#side-bar, #u-side-bar) .side-block.media .menu-item a[href*="github"]::before {
-    --_mask-image: url("https://hormress.github.io/SCP/image/logo/main/github.svg");
-    background-color: rgb(var(--side-bar-icon-color-github));
 }
 
 :is(#side-bar, #u-side-bar) .side-block.media .menu-item a:hover::before {
