@@ -633,6 +633,10 @@ div#account-options > ul > li > a {
             &.media {
                 width: max-content;
                 justify-content: center;
+
+                .menu-item a {
+                    margin: 0;
+                }
             }
 
             .menu-item,
