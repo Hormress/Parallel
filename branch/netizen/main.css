@@ -520,6 +520,7 @@ div#account-options > ul > li > a {
     left: calc(var(--header-button-width) * 2 + var(--header-padding) + var(--header-gap) * 2);
     width: var(--header-button-width);
     height: var(--header-button-width);
+    pointer-events: auto;
 }
 
 :root:has(#side-bar:not(:target)) :is(#side-bar, #u-side-bar) a.close-menu {
