@@ -671,11 +671,12 @@ div#account-options > ul > li > a {
 }
 
 :is(#side-bar, #u-side-bar):has(.side-bar-scroll-controller) {
+    overflow: hidden;
+
     .side-bar-scroll-controller {
         height: 100%;
         overflow-y: auto;
         overscroll-behavior-y: contain;
-        clip-path: inset(0 round 0.5rem);
     }
 }
 
