@@ -818,9 +818,14 @@ div.scpnet-interwiki-wrapper {
     display: block;
     margin: 0.5em 0.25em;
     padding: 0;
-    width: 3em;
-    height: 3em;
+    width: 2.7rem;
+    height: 2.7rem;
     position: relative;
+    font-size: 0;
+}
+
+:is(#side-bar, #u-side-bar) .side-block.media .menu-item p {
+    display: contents;
 }
 
 :is(#side-bar, #u-side-bar) .side-block.media .menu-item a img {
