@@ -1516,6 +1516,32 @@ div.page-rate-widget-box .rate-points {
     text-indent: 2em;
 }
 
+.oheader {
+    width: min(85%, calc(var(--main-content-width) * 0.75));
+    margin: 1.5em auto;
+    padding: 0.25em 1.5em;
+    border: solid var(--thin-border-width) rgb(var(--oheader-color));
+    border-inline-start-width: calc(var(--thin-border-width) * 4);
+    background-color: rgb(var(--oheader-color), 0.05);
+    --oheader-color: 124, 124, 128;
+}
+
+.oheader.red {
+    --oheader-color: 230, 8, 24;
+}
+
+.oheader.orange {
+    --oheader-color: 230, 180, 24;
+}
+
+.oheader.pink {
+    --oheader-color: 254, 174, 178;
+}
+
+.oheader.storm {
+    --oheader-color: 128, 178, 200;
+}
+
 /* 行内元素 */
 
 .serif {
