@@ -521,6 +521,10 @@ div#account-options > ul > li > a {
     width: var(--header-button-width);
     height: var(--header-button-width);
     pointer-events: auto;
+
+    img {
+        display: none;
+    }
 }
 
 :root:has(#side-bar:not(:target)) :is(#side-bar, #u-side-bar) a.close-menu {
@@ -818,9 +822,14 @@ div.scpnet-interwiki-wrapper {
     display: block;
     margin: 0.5em 0.25em;
     padding: 0;
-    width: 3em;
-    height: 3em;
+    width: 2.7rem;
+    height: 2.7rem;
     position: relative;
+    font-size: 0;
+}
+
+:is(#side-bar, #u-side-bar) .side-block.media .menu-item p {
+    display: contents;
 }
 
 :is(#side-bar, #u-side-bar) .side-block.media .menu-item a img {
@@ -1505,6 +1514,32 @@ div.page-rate-widget-box .rate-points {
 .hatnote {
     font-size: 0.85em;
     text-indent: 2em;
+}
+
+.oheader {
+    width: min(85%, calc(var(--main-content-width) * 0.75));
+    margin: 1.5em auto;
+    padding: 0.25em 1.5em;
+    border: solid var(--thin-border-width) rgb(var(--oheader-color));
+    border-inline-start-width: calc(var(--thin-border-width) * 4);
+    background-color: rgb(var(--oheader-color), 0.05);
+    --oheader-color: 124, 124, 128;
+}
+
+.oheader.red {
+    --oheader-color: 230, 8, 24;
+}
+
+.oheader.orange {
+    --oheader-color: 230, 180, 24;
+}
+
+.oheader.pink {
+    --oheader-color: 254, 174, 178;
+}
+
+.oheader.storm {
+    --oheader-color: 128, 178, 200;
 }
 
 /* 行内元素 */
