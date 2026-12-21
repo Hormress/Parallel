@@ -521,6 +521,10 @@ div#account-options > ul > li > a {
     width: var(--header-button-width);
     height: var(--header-button-width);
     pointer-events: auto;
+
+    img {
+        display: none;
+    }
 }
 
 :root:has(#side-bar:not(:target)) :is(#side-bar, #u-side-bar) a.close-menu {
