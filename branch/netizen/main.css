@@ -385,7 +385,7 @@ a#account-topbutton::before {
     height: 100%;
     background-color: rgb(var(--top-bar-link-color));
     mask-image: var(--user-icon-mask);
-    mask-size: 65%;
+    mask-size: auto 65%;
     mask-position: center;
     mask-repeat: no-repeat;
 }
